@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Mini Project</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    h1 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 25px;
+      margin: 20px auto;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    input {
+      padding: 8px;
+      width: 80%;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    img {
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>JavaScript</h1>
+
+  <!-- 1 -->
+  <div class="card">
+    <h3>Change Background Color</h3>
+    <button onclick="changeColor()">Change Color</button>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <h3>Live Text Display</h3>
+    <input type="text" id="inputBox" onkeyup="showText()" placeholder="Type here">
+    <p id="output"></p>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <h3>Show/Hide Password</h3>
+    <input type="password" id="password">
+    <br>
+    <button onclick="togglePassword()">Show/Hide</button>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <h3>Image Slider</h3>
+    <img id="slider" src="download (2).jpeg" width="200">
+    <br>
+    <button onclick="nextImage()">Next</button>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <h3>Counter</h3>
+    <h2 id="count">0</h2>
+    <button onclick="increase()">+</button>
+    <button onclick="decrease()">-</button>
+  </div>
+
+  <script>
+    const colors = [
+      "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+      "linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%)",
+      "linear-gradient(135deg, #21D4FD 0%, #B721FF 100%)",
+      "linear-gradient(135deg, #00DBDE 0%, #FC00FF 100%)"
+    ];
+    let colorIndex = 0;
+
+    function changeColor() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      document.body.style.background = colors[colorIndex];
+      document.body.style.backgroundAttachment = "fixed";
+    }
+
+    function showText() {
+      let text = document.getElementById("inputBox").value;
+      document.getElementById("output").textContent = text;
+    }
+
+    function togglePassword() {
+      let pass = document.getElementById("password");
+      pass.type = pass.type === "password" ? "text" : "password";
+    }
+
+    // Fixed image paths to use relative paths with forward slashes
+    let images = [
+      "./Aayirathil oruvan.jpeg",
+      "./s.jpeg",
+      "./t.jpeg",
+      "./download (2).jpeg"
+    ];
+    let i = 0;
+
+    function nextImage() {
+      i = (i + 1) % images.length;
+      document.getElementById("slider").src = images[i];
+    }
+
+    let count = 0;
+
+    function increase() {
+      count++;
+      document.getElementById("count").textContent = count;
+    }
+
+    function decrease() {
+      count--;
+      document.getElementById("count").textContent = count;
+    }
+  </script>
+
+</body>
+</html>
